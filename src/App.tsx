@@ -5,22 +5,28 @@
 
 import { useEffect, useRef, useState } from 'react';
 import {
+  BookOpen,
+  Carrot,
   ChevronDown,
   ChevronUp,
   Film,
+  Gift,
   Pause,
   Play,
   RotateCcw,
   Square,
+  Trees,
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import { type ArenaMode } from './scene/audioEngine';
 import {
   SantaWorkshopEngine,
   type WorkshopSnapshot,
 } from './scene/SantaWorkshopEngine';
 
 const INITIAL_SNAPSHOT: WorkshopSnapshot = {
+  arena: 'santa',
   playing: true,
   soundOn: false,
   recording: false,
@@ -62,6 +68,10 @@ export default function App() {
     };
   }, []);
 
+  const handleSelectArena = (arena: ArenaMode) => {
+    engineRef.current?.setArena(arena);
+  };
+
   const handleTogglePlay = () => {
     engineRef.current?.togglePlay();
   };
@@ -84,22 +94,39 @@ export default function App() {
     }
   };
 
+  const stageBg =
+    snapshot.arena === 'santa'
+      ? 'bg-[#090f22]'
+      : snapshot.arena === 'monkey'
+        ? 'bg-[#16281c]'
+        : snapshot.arena === 'rabbit'
+          ? 'bg-[#1b2919]'
+          : 'bg-[#151226]';
+
   return (
-    <main className="relative flex h-screen w-screen items-center justify-center overflow-hidden bg-[#090f22] select-none">
+    <main
+      className={`relative flex h-screen w-screen items-center justify-center overflow-hidden ${stageBg} select-none`}
+    >
       {/* 1920x1080 Compositor Stage */}
       <div className="relative flex h-full w-full items-center justify-center p-2 sm:p-4">
         <canvas
           ref={canvasRef}
           width={SantaWorkshopEngine.WIDTH}
           height={SantaWorkshopEngine.HEIGHT}
-          className="aspect-video max-h-full max-w-full rounded-xl bg-[#090f22] object-contain shadow-2xl"
+          className={`aspect-video max-h-full max-w-full rounded-xl ${stageBg} object-contain shadow-2xl`}
         />
 
         {(initError || snapshot.contextLost) && (
           <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#141a17]/90 p-6 text-center text-white">
             <div className="max-w-md rounded-2xl border border-white/15 bg-[#1e2622] p-6">
               <h1 className="font-['Fredoka',sans-serif] text-2xl font-bold text-[#fde047]">
-                Oficina do Papai Noel 3D
+                {snapshot.arena === 'santa'
+                  ? 'Oficina do Papai Noel 3D'
+                  : snapshot.arena === 'monkey'
+                    ? 'Árvore do Macaco 3D'
+                    : snapshot.arena === 'rabbit'
+                      ? 'Horta do Coelho 3D'
+                      : 'Estante do Sábio Elfo 3D'}
               </h1>
               <p className="mt-2 text-sm text-stone-300">
                 {initError ||
@@ -123,6 +150,61 @@ export default function App() {
           </button>
         ) : (
           <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-white/15 bg-[#1c2320]/95 px-3 py-2 text-stone-100 shadow-2xl">
+            <div className="flex items-center gap-1 rounded-xl bg-black/30 p-1">
+              <button
+                type="button"
+                onClick={() => handleSelectArena('santa')}
+                disabled={snapshot.recording}
+                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition disabled:opacity-45 ${
+                  snapshot.arena === 'santa'
+                    ? 'bg-[#dc2626] text-white'
+                    : 'text-stone-300 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <Gift className="h-3.5 w-3.5" />
+                <span>Papai Noel</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectArena('monkey')}
+                disabled={snapshot.recording}
+                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition disabled:opacity-45 ${
+                  snapshot.arena === 'monkey'
+                    ? 'bg-[#16a34a] text-white'
+                    : 'text-stone-300 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <Trees className="h-3.5 w-3.5" />
+                <span>Árvore do Macaco</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectArena('rabbit')}
+                disabled={snapshot.recording}
+                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition disabled:opacity-45 ${
+                  snapshot.arena === 'rabbit'
+                    ? 'bg-[#ea580c] text-white'
+                    : 'text-stone-300 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <Carrot className="h-3.5 w-3.5" />
+                <span>Coelho</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectArena('elf')}
+                disabled={snapshot.recording}
+                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition disabled:opacity-45 ${
+                  snapshot.arena === 'elf'
+                    ? 'bg-[#6d28d9] text-white'
+                    : 'text-stone-300 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>Sábio Elfo</span>
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={handleTogglePlay}
