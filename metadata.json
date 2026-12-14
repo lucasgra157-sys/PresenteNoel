@@ -1,0 +1,6 @@
+{
+  "name": "Presentes do Papai Noel — Oficina dos Duendes 3D",
+  "description": "Animação 3D interativa em maquete onde os duendes ajudam o Papai Noel a embalar 18 presentes com catapulta, contagem regressiva, música natalina e exportação em vídeo 1920x1080.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
